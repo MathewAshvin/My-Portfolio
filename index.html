@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathew Ashvin Pappachan Babu - Cybersecurity Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3a 50%, #0f0f23 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid #00ff41;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff41;
+            text-shadow: 0 0 10px #00ff41;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00ff41;
+            text-shadow: 0 0 5px #00ff41;
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 6rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00ff41, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px #00ff41); }
+            to { filter: drop-shadow(0 0 20px #00ff41); }
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            color: #00d4ff;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: #cccccc;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid #00ff41;
+            background: transparent;
+            color: #00ff41;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background: #00ff41;
+            color: #0f0f23;
+            box-shadow: 0 0 20px #00ff41;
+        }
+
+        .btn-secondary {
+            border-color: #00d4ff;
+            color: #00d4ff;
+        }
+
+        .btn-secondary:hover {
+            background: #00d4ff;
+            color: #0f0f23;
+            box-shadow: 0 0 20px #00d4ff;
+        }
+
+        .terminal {
+            background: #1a1a1a;
+            border: 1px solid #00ff41;
+            border-radius: 10px;
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.3);
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27ca3f; }
+
+        .terminal-content {
+            color: #00ff41;
+            line-height: 1.6;
+        }
+
+        .typing {
+            animation: typing 3s steps(30) infinite;
+        }
+
+        @keyframes typing {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: rgba(26, 26, 58, 0.8);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #00ff41;
+            box-shadow: 0 20px 40px rgba(0, 255, 65, 0.2);
+        }
+
+        .card h3 {
+            color: #00ff41;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: rgba(26, 26, 58, 0.6);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #00ff41;
+        }
+
+        .skill-category h4 {
+            color: #00ff41;
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(0, 255, 65, 0.2);
+            color: #00ff41;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #00ff41;
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #00ff41;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 4rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 21px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #00ff41;
+            box-shadow: 0 0 10px #00ff41;
+        }
+
+        .timeline-content {
+            background: rgba(26, 26, 58, 0.6);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #00ff41;
+            text-shadow: 0 0 10px #00ff41;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            background: rgba(26, 26, 58, 0.8);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #00ff41;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 255, 65, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: #00ff41;
+            margin-bottom: 1rem;
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 1000;
+        }
+
+        .scroll-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid #00ff41;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-dot.active {
+            background: #00ff41;
+            box-shadow: 0 0 10px #00ff41;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .terminal {
+                max-width: 100%;
+            }
+        }
+
+        .glitch {
+            animation: glitch 1s linear infinite;
+        }
+
+        @keyframes glitch {
+            2%, 64% {
+                transform: translate(2px, 0) skew(0deg);
+            }
+            4%, 60% {
+                transform: translate(-2px, 0) skew(0deg);
+            }
+            62% {
+                transform: translate(0, 0) skew(5deg);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas class="matrix-bg" id="matrix"></canvas>
+    
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="logo glitch">MATHEW-PORTFOLIO</div>
+            <div class="nav-links">
+                <a href="#home" onclick="scrollToSection('home')">Home</a>
+                <a href="#about" onclick="scrollToSection('about')">About</a>
+                <a href="#skills" onclick="scrollToSection('skills')">Skills</a>
+                <a href="#projects" onclick="scrollToSection('projects')">Projects</a>
+                <a href="#contact" onclick="scrollToSection('contact')">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="scroll-indicator">
+        <div class="scroll-dot active" onclick="scrollToSection('home')"></div>
+        <div class="scroll-dot" onclick="scrollToSection('about')"></div>
+        <div class="scroll-dot" onclick="scrollToSection('skills')"></div>
+        <div class="scroll-dot" onclick="scrollToSection('projects')"></div>
+        <div class="scroll-dot" onclick="scrollToSection('contact')"></div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="fade-in">Mathew Ashvin</h1>
+                <h2 class="fade-in">Cybersecurity Specialist</h2>
+                <p class="fade-in">Second-year CSE student specializing in Cyber Security with expertise in network security, cryptography, and ethical hacking. Passionate about threat analysis, penetration testing, and secure software development.</p>
+                <div class="cta-buttons fade-in">
+                    <a href="#projects" class="btn" onclick="scrollToSection('projects')">View Projects</a>
+                    <a href="#contact" class="btn btn-secondary" onclick="scrollToSection('contact')">Contact Me</a>
+                </div>
+            </div>
+            <div class="terminal fade-in">
+                <div class="terminal-header">
+                    <div class="terminal-dot dot-red"></div>
+                    <div class="terminal-dot dot-yellow"></div>
+                    <div class="terminal-dot dot-green"></div>
+                </div>
+                <div class="terminal-content">
+                    <div>mathew@cybersec:~$ whoami</div>
+                    <div>Cybersecurity Student</div>
+                    <div>mathew@cybersec:~$ skills --list</div>
+                    <div>• Ethical Hacking</div>
+                    <div>• Network Security</div>
+                    <div>• Deep Learning</div>
+                    <div>• Penetration Testing</div>
+                    <div class="typing">mathew@cybersec:~$ █</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2 class="section-title">About Me</h2>
+        <div class="grid">
+            <div class="card fade-in">
+                <h3>🎓 Education</h3>
+                <p><strong>B-TECH, CSE-CYBER SECURITY</strong><br>
+                Jain University (2023 - Present)<br>
+                CGPA: 8.5 | Student Athlete</p>
+            </div>
+            <div class="card fade-in">
+                <h3>🎯 Focus Areas</h3>
+                <p>Specializing in network security, cryptography, and ethical hacking. Passionate about threat analysis, penetration testing, and developing secure software solutions.</p>
+            </div>
+            <div class="card fade-in">
+                <h3>💪 Strengths</h3>
+                <p>Quick learner, adaptable, and team-oriented with strong leadership and communication skills. Excellent time management and work ethic.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <h2 class="section-title">Skills & Technologies</h2>
+        <div class="skills-grid">
+            <div class="skill-category fade-in">
+                <h4>Programming Languages</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                </div>
+            </div>
+            <div class="skill-category fade-in">
+                <h4>Cybersecurity Concepts</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Ethical Hacking</span>
+                    <span class="skill-tag">API Detection</span>
+                    <span class="skill-tag">Pattern Detection</span>
+                    <span class="skill-tag">Input Validation</span>
+                    <span class="skill-tag">Deep Learning</span>
+                </div>
+            </div>
+            <div class="skill-category fade-in">
+                <h4>Tools & Platforms</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Kali Linux</span>
+                    <span class="skill-tag">Nmap</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">GitHub</span>
+                </div>
+            </div>
+            <div class="skill-category fade-in">
+                <h4>Languages</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">English</span>
+                    <span class="skill-tag">Malayalam</span>
+                    <span class="skill-tag">Tamil</span>
+                    <span class="skill-tag">Hindi</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <h3>🔍 Network Intrusion Detection System</h3>
+                    <p><strong>June 2024 - Present</strong></p>
+                    <p>Building an intelligent NIDS using Recurrent Neural Networks (RNNs) with Attention Mechanisms for social networks. Focuses on early and highly accurate intrusion detection, enhanced detection speed, reduced false positives, and strengthened overall security.</p>
+                    <div class="skill-tags" style="margin-top: 1rem;">
+                        <span class="skill-tag">Deep Learning</span>
+                        <span class="skill-tag">RNN</span>
+                        <span class="skill-tag">Network Security</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <h3>🛡️ Social Media Monitoring for Data Leaks</h3>
+                    <p><strong>February 2025 - March 2025</strong></p>
+                    <p>Developed an automated monitoring system scanning Twitter, Reddit, and Pastebin for potential data leaks. Uses machine learning, NLP, and regex matching to detect leaked credentials, API keys, and PII with real-time alerts and dashboard analytics.</p>
+                    <div class="skill-tags" style="margin-top: 1rem;">
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">NLP</span>
+                        <span class="skill-tag">API Detection</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <h3>🔐 Password Robustness Analyzer</h3>
+                    <p><strong>March 2025 - May 2025</strong></p>
+                    <p>Python-based tool evaluating and improving password strength using multi-layered approach. Incorporates entropy-based strength checks, breach detection, pattern analysis, and contextual checks against dictionary and location-based passwords.</p>
+                    <div class="skill-tags" style="margin-top: 1rem;">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Pattern Detection</span>
+                        <span class="skill-tag">Security Analysis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-grid">
+            <div class="contact-item fade-in">
+                <div class="contact-icon">📧</div>
+                <h4>Email</h4>
+                <p>mathewashvinbabu@gmail.com</p>
+            </div>
+            <div class="contact-item fade-in">
+                <div class="contact-icon">📱</div>
+                <h4>Phone</h4>
+                <p>+91 9345298805</p>
+            </div>
+            <div class="contact-item fade-in">
+                <div class="contact-icon">💼</div>
+                <h4>LinkedIn</h4>
+                <p>linkedin.com/in/mathew-ashvin-pappachan-babu-0801632a3</p>
+            </div>
+            <div class="contact-item fade-in">
+                <div class="contact-icon">📍</div>
+                <h4>Location</h4>
+                <p>Bengaluru, Karnataka</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Matrix background animation
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+        const matrixArray = matrix.split("");
+
+        const fontSize = 10;
+        const columns = canvas.width / fontSize;
+
+        const drops = [];
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(15, 15, 35, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff41';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Update scroll indicators
+        function updateScrollIndicators() {
+            const sections = ['home', 'about', 'skills', 'projects', 'contact'];
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+            
+            sections.forEach((section, index) => {
+                const element = document.getElementById(section);
+                const rect = element.getBoundingClientRect();
+                const elementTop = rect.top + window.scrollY;
+                const elementBottom = elementTop + rect.height;
+                
+                const dot = document.querySelectorAll('.scroll-dot')[index];
+                
+                if (scrollPosition >= elementTop && scrollPosition <= elementBottom) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Fade in animation on scroll
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            updateScrollIndicators();
+            handleScrollAnimations();
+        });
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Initialize animations
+        handleScrollAnimations();
+    </script>
+</body>
+</html>
